@@ -15,9 +15,12 @@ async function bootstrap(): Promise<void> {
   app.use(routes);
   app.use(errorHandler);
 
+  console.log(
+    `[posts-service] conectado em postgres://${env.DB_USER}@${env.DB_HOST}:${env.DB_PORT}/${env.DB_NAME}`
+  );
+
   app.listen(env.PORT, () => {
-    console.log(`posts-service rodando na porta ${env.PORT}`);
-    console.log(`conectado ao banco ${env.DB_NAME}@${env.DB_HOST}:${env.DB_PORT}`);
+    console.log(`[posts-service] escutando em http://localhost:${env.PORT}`);
   });
 }
 
