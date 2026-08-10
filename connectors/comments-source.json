@@ -1,0 +1,32 @@
+{
+  "name": "comments-source-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+
+    "database.hostname": "postgres-comments",
+    "database.port": "5432",
+    "database.user": "cdc",
+    "database.password": "cdc",
+    "database.dbname": "comments_db",
+
+    "plugin.name": "pgoutput",
+    "slot.name": "debezium_comments",
+    "publication.name": "dbz_comments_publication",
+    "publication.autocreate.mode": "filtered",
+
+    "topic.prefix": "comments",
+    "schema.include.list": "public",
+    "table.include.list": "public.comments",
+    "snapshot.mode": "initial",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.delete.tombstone.handling.mode": "tombstone",
+
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "true",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "true"
+  }
+}
