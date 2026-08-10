@@ -19,16 +19,19 @@ export class TypeOrmPostRepository implements IPostRepository {
   }
 
   async findById(id: number): Promise<Post | null> {
+    // "comments" é tabela réplica read-only, alimentada via CDC pelo sink connector.
     const entity = await this.repository.findOne({
       where: { id },
-      relations: ["comments"],
+      relations: { comments: true },
+      order: { comments: { id: "ASC" } },
     });
     return entity ? this.toDomain(entity) : null;
   }
 
   private toDomain(entity: PostEntityDb): Post {
     const comments = (entity.comments ?? []).map(
-      (comment: CommentEntityDb) => new PostComment(comment.id, comment.text, comment.postId)
+      (comment: CommentEntityDb) =>
+        new PostComment(Number(comment.id), comment.text, Number(comment.postId))
     );
     return new Post(entity.content, Number(entity.id), comments);
   }
