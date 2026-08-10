@@ -1,0 +1,27 @@
+{
+  "name": "posts-sink-connector",
+  "config": {
+    "connector.class": "io.confluent.connect.jdbc.JdbcSinkConnector",
+    "tasks.max": "1",
+
+    "topics": "comments.public.comments",
+
+    "connection.url": "jdbc:postgresql://postgres-posts:5432/posts_db",
+    "connection.user": "cdc",
+    "connection.password": "cdc",
+
+    "table.name.format": "comments",
+    "auto.create": "false",
+    "auto.evolve": "false",
+
+    "insert.mode": "upsert",
+    "pk.mode": "record_key",
+    "pk.fields": "id",
+    "delete.enabled": "true",
+
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "true",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "true"
+  }
+}
